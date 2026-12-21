@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="OpenCode Skills">
+  <rect width="1200" height="300" fill="#0b1220"/>
+  <circle cx="70" cy="70" r="9" fill="#38bdf8"/>
+  <circle cx="70" cy="70" r="16" fill="none" stroke="#38bdf8" stroke-opacity=".25" stroke-width="6"/>
+  <text x="100" y="82" fill="#e2e8f0" font-family="Georgia, serif" font-size="38">OpenCode Skills</text>
+  <text x="100" y="116" fill="#8fa3bf" font-family="Segoe UI, sans-serif" font-size="17" letter-spacing="2">REUSABLE PROCEDURES FOR THE OPENCODE AGENT</text>
+  <g font-family="Segoe UI, sans-serif" font-size="18" fill="#e2e8f0">
+    <rect x="100" y="160" width="230" height="52" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="122" y="192">ux-review</text>
+    <rect x="350" y="160" width="260" height="52" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="372" y="192">change-validation</text>
+    <rect x="630" y="160" width="230" height="52" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="652" y="192">project-review</text>
+    <rect x="880" y="160" width="230" height="52" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="902" y="192">github-release</text>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="14" fill="#8fa3bf">
+    <text x="100" y="256">load on demand  ·  global or per project  ·  plain Markdown</text>
+  </g>
+</svg>

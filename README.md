@@ -1,0 +1,115 @@
+# OpenCode Skills
+
+![banner](docs/banner.svg)
+
+Reusable **skills** for the [OpenCode](https://opencode.ai) agent: written
+procedures it loads on demand instead of carrying them in every prompt.
+
+Four skills and one command:
+
+| Skill | What it does |
+|---|---|
+| [`ux-review`](ux-review/SKILL.md) | Reviews an interface against UX laws, heuristics and WCAG 2.2 AA accessibility |
+| [`change-validation`](change-validation/SKILL.md) | Gates each unit of work: acceptance criteria, tests, self-review, a 2-minute manual check and a ship/needs-work verdict |
+| [`project-review`](project-review/SKILL.md) | Whole-project health review across progress, security, bugs, UX/AX and release readiness, ranked into `FOLLOW_UP_IDEAS.md` with next-action chips |
+| [`github-release`](github-release/SKILL.md) | Standard operating procedure for shipping a project to GitHub: pre-flight, docs, licence, data exclusions, release page, board |
+| [`/review`](commands/review.md) | Slash command that triggers the project review |
+
+## What is a skill?
+
+A folder with a `SKILL.md` file: Markdown with optional frontmatter
+(`name`, `description`, ...). OpenCode discovers skills from
+`~/.config/opencode/skills` (global), `.opencode/skills` (project) or any
+directory listed in the `skills` array of `opencode.json`. Only the id, name
+and description are advertised to the model; the body is loaded when it is
+relevant - automatically, when you mention `@skill-id`, or when you ask for it.
+
+```
+skills/
+└── ux-review/
+    └── SKILL.md      -> id "ux-review"
+```
+
+## Install
+
+Global (all projects), Windows PowerShell:
+
+```powershell
+git clone https://github.com/MoistMalone76/opencode-skills.git
+Copy-Item -Recurse opencode-skills\ux-review, opencode-skills\change-validation, `
+    opencode-skills\project-review, opencode-skills\github-release `
+    "$HOME\.config\opencode\skills\"
+Copy-Item opencode-skills\commands\review.md "$HOME\.config\opencode\commands\"
+```
+
+macOS / Linux:
+
+```sh
+git clone https://github.com/MoistMalone76/opencode-skills.git
+cp -r opencode-skills/{ux-review,change-validation,project-review,github-release} \
+    ~/.config/opencode/skills/
+cp opencode-skills/commands/review.md ~/.config/opencode/commands/
+```
+
+Or keep them per project by copying into `.opencode/skills/` instead. You can
+also use this repository as a remote skills catalog - it ships an
+`index.json`:
+
+```jsonc
+// ~/.config/opencode/opencode.json
+{
+  "skills": ["https://raw.githubusercontent.com/MoistMalone76/opencode-skills/main/"]
+}
+```
+
+See [docs/INSTALL.md](docs/INSTALL.md) for details, updates and removal.
+
+## Use
+
+- **Automatic**: OpenCode loads a skill when its description matches the task
+  (e.g. asking for a UI review advertises `ux-review`).
+- **Explicit**: mention it - `@ux-review` or "use the project-review skill".
+- **Command**: type `/review` (optionally `/review deep`) after installing the
+  command.
+
+Typical loop:
+
+```
+change-validation   after each unit of work  ->  report + verdict
+project-review      at a milestone / /review ->  ranked FOLLOW_UP_IDEAS.md
+github-release      when publishing          ->  repo, release, board
+ux-review           inside UI work           ->  usability + accessibility pass
+```
+
+Examples of the real output each one produces are in
+[docs/EXAMPLES.md](docs/EXAMPLES.md).
+
+## Layout
+
+```
+opencode-skills/
+  ux-review/SKILL.md
+  change-validation/SKILL.md
+  project-review/SKILL.md
+  github-release/SKILL.md
+  commands/review.md        the /review slash command
+  index.json                remote catalog for the `skills` config array
+  docs/
+    INSTALL.md              install, update, remove, frontmatter reference
+    EXAMPLES.md             real reports produced by these skills
+    banner.svg
+```
+
+## Notes
+
+- This repository is a distribution copy. The skills also live in
+  `~/.config/opencode/skills` on the machine they were written on; if you
+  edit one, keep the two in sync (or install by copying from here and edit
+  here only).
+- Skills are guidance, not enforcement: they make a workflow explicit and
+  checkable, but the agent still decides to follow them. Pair them with an
+  `AGENTS.md` rule when a step must not be forgotten.
+
+## License
+
+[MIT](LICENSE)
