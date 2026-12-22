@@ -61,7 +61,7 @@ Rules for the writing:
 ## Phase 2 - Local git
 
 ```powershell
-git init -b main
+if (-not (Test-Path .git)) { git init -b main }   # skip if already a repo
 git add -A
 git status --short            # inspect what is staged
 # a commit needs an identity; ask the user rather than inventing one
@@ -79,6 +79,8 @@ Only after the user says to publish, and with credentials available
 (`gh auth status`):
 
 ```powershell
+git remote -v                # if origin already exists, push instead of re-creating it:
+                             #   git push -u origin main
 gh repo create <name> --public --source . --remote origin --push
 ```
 
@@ -90,6 +92,9 @@ Then set the repository metadata:
 - Commit `docs/screenshots/` so the README renders on GitHub.
 
 ## Phase 4 - Release page
+
+First confirm `X.Y.Z` matches the version in the code, `CHANGELOG.md` and the
+release notes file name - the tag must not disagree with them.
 
 ```powershell
 gh release create vX.Y.Z --title "<project> vX.Y.Z" `

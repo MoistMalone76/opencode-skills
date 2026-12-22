@@ -1,8 +1,8 @@
 {
   "skills": [
-    { "name": "ux-review", "version": "1", "files": ["SKILL.md"] },
-    { "name": "change-validation", "version": "1", "files": ["SKILL.md"] },
+    { "name": "ux-review", "version": "2", "files": ["SKILL.md"] },
+    { "name": "change-validation", "version": "2", "files": ["SKILL.md"] },
     { "name": "project-review", "version": "1", "files": ["SKILL.md"] },
-    { "name": "github-release", "version": "1", "files": ["SKILL.md"] }
+    { "name": "github-release", "version": "2", "files": ["SKILL.md"] }
   ]
 }

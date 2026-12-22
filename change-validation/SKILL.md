@@ -27,7 +27,9 @@ RISKS: <what could break, edge cases>
 TESTS: <what will be run>
 ```
 
-For non-trivial work, wait for the user to confirm this before implementing.
+For non-trivial or high-risk work, wait for the user to confirm this before
+implementing. When the skill fires mid-task or the user is not responding,
+post the plan and continue.
 
 ## Phase 2 - Test
 

@@ -67,7 +67,8 @@ tool, dashboard, map, or CLI output.
 - Never encode meaning in colour alone; add shape, pattern, outline or
   text.
 - Respect `prefers-reduced-motion`; animation must be pausable.
-- Touch targets >= 44 px, zoom allowed, no timing traps.
+- Touch targets >= 24 px (WCAG 2.2 AA); 44 px recommended for comfort.
+  Zoom allowed, no timing traps.
 
 ## Review workflow
 
