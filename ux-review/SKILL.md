@@ -30,6 +30,10 @@ tool, dashboard, map, or CLI output.
 
 ## Review workflow
 
+Run the automated checks you have (`@axe-core/cli`, `pa11y`, Lighthouse
+contrast) first and report their output before any manual finding; name the
+tools that were missing.
+
 1. **Task walk**: name the top 3 user tasks, click through each, note
    friction.
 2. **States pass**: for every view - empty, loading, partial, stale,

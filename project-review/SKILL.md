@@ -65,7 +65,9 @@ SAVED: FOLLOW_UP_IDEAS.md
 
 Severity honestly: a blocker blocks use or release; HIGH is real risk or a
 clear user-facing defect; MEDIUM is friction; LOW is polish. Every item needs
-evidence - never invent findings, and say which tools were missing.
+evidence - never invent findings, and say which tools were missing. For
+anything that happened before, propose the deterministic check that prevents
+it (lint rule, test, CI gate) - a note is the weakest fix.
 
 ## FOLLOW_UP_IDEAS.md (living document at the repo root)
 
