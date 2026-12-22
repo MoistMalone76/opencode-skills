@@ -14,6 +14,7 @@
 - Install commands now live only in `docs/INSTALL.md`; README links to it.
 - Install/sync scripts (`tools/install.ps1`, `tools/install.sh`) - copy or
   update everything, with drift detection.
+- `perf`, `data-quality` and `ab-test` skills.
 - `spec` clarified after an A/B (template is a floor; [needs answer] still
   applies when the user cannot answer).
 - `ux-review` trimmed after an A/B showed the baseline matched it on 10/10

@@ -5,13 +5,16 @@
 Reusable **skills** for the [OpenCode](https://opencode.ai) agent: written
 procedures it loads on demand instead of carrying them in every prompt.
 
-Eight skills and three commands:
+Eleven skills and three commands:
 
 | Skill | What it does |
 |---|---|
 | [`spec`](spec/SKILL.md) | Turns a vague request into an agreed spec before coding: intent, assumptions, testable acceptance criteria, scope, risks and a sliced plan |
 | [`debugging`](debugging/SKILL.md) | Finds the root cause of a failure: reproduce, minimize, locate, hypothesize, fix the cause, regression test |
 | [`test-authoring`](test-authoring/SKILL.md) | House style for writing tests: what deserves one, structure, deterministic data, skip-not-fail, no retry-until-green |
+| [`perf`](perf/SKILL.md) | Improves performance with numbers: baseline, profile, hot path, one change, re-measure, benchmark guard |
+| [`data-quality`](data-quality/SKILL.md) | Validates a dataset before use: shape, units, ranges, missing, duplicates, CRS, provenance, licence - with a per-column verdict |
+| [`ab-test`](ab-test/SKILL.md) | Measures whether a skill changes behaviour: seeded traps, isolated with/without runs, rubric score, honest delta |
 | [`ux-review`](ux-review/SKILL.md) | Reviews or designs an interface with a workflow checklist and WCAG 2.2 AA accessibility baseline |
 | [`change-validation`](change-validation/SKILL.md) | Gates each unit of work: acceptance criteria, tests, self-review, a 2-minute manual check and a ship/needs-work verdict |
 | [`project-review`](project-review/SKILL.md) | Whole-project health review across progress, security, bugs, UX/AX and release readiness, ranked into `FOLLOW_UP_IDEAS.md` with next-action chips |
@@ -92,6 +95,9 @@ opencode-skills/
   spec/SKILL.md
   debugging/SKILL.md
   test-authoring/SKILL.md
+  perf/SKILL.md
+  data-quality/SKILL.md
+  ab-test/SKILL.md
   ux-review/SKILL.md
   change-validation/SKILL.md
   project-review/SKILL.md
