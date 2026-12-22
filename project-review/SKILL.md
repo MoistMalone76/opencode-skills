@@ -27,7 +27,8 @@ changes, and the board or issue list if one exists.
 - `[security]` - dependency audit (`pip-audit`, `npm audit` when installed),
   secret scan (`gitleaks` when installed), static checks (`bandit` for
   Python), input bounds, auth/exposure, unsafe HTML/eval, file access,
-  third-party data handling.
+  third-party data handling. On a deep audit, read `references/security.md`
+  and walk its checklist.
 - `[ux/ax]` - load the `ux-review` skill; automated checks (axe-core, pa11y,
   Lighthouse contrast) when available; keyboard paths, labels, colour-only
   meaning, small type, empty/error/stale states.

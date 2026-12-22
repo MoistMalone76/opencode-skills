@@ -2,10 +2,11 @@
   "skills": [
     { "name": "ux-review", "version": "3", "files": ["SKILL.md"] },
     { "name": "change-validation", "version": "2", "files": ["SKILL.md"] },
-    { "name": "project-review", "version": "1", "files": ["SKILL.md"] },
+    { "name": "project-review", "version": "2", "files": ["SKILL.md", "references/security.md"] },
     { "name": "github-release", "version": "2", "files": ["SKILL.md"] },
-    { "name": "spec", "version": "1", "files": ["SKILL.md"] },
+    { "name": "spec", "version": "2", "files": ["SKILL.md"] },
     { "name": "debugging", "version": "1", "files": ["SKILL.md"] },
-    { "name": "handoff", "version": "1", "files": ["SKILL.md"] }
+    { "name": "handoff", "version": "1", "files": ["SKILL.md"] },
+    { "name": "test-authoring", "version": "1", "files": ["SKILL.md"] }
   ]
 }

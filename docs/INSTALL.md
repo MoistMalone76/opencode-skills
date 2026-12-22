@@ -20,9 +20,10 @@ Windows PowerShell:
 ```powershell
 git clone https://github.com/MoistMalone76/opencode-skills.git
 Copy-Item -Recurse opencode-skills\spec, opencode-skills\debugging, `
-    opencode-skills\ux-review, opencode-skills\change-validation, `
-    opencode-skills\project-review, opencode-skills\github-release, `
-    opencode-skills\handoff "$HOME\.config\opencode\skills\"
+    opencode-skills\test-authoring, opencode-skills\ux-review, `
+    opencode-skills\change-validation, opencode-skills\project-review, `
+    opencode-skills\github-release, opencode-skills\handoff `
+    "$HOME\.config\opencode\skills\"
 Copy-Item opencode-skills\commands\*.md "$HOME\.config\opencode\commands\"
 ```
 
@@ -30,7 +31,7 @@ macOS / Linux:
 
 ```sh
 git clone https://github.com/MoistMalone76/opencode-skills.git
-cp -r opencode-skills/{spec,debugging,ux-review,change-validation,project-review,github-release,handoff} \
+cp -r opencode-skills/{spec,debugging,test-authoring,ux-review,change-validation,project-review,github-release,handoff} \
     ~/.config/opencode/skills/
 cp opencode-skills/commands/*.md ~/.config/opencode/commands/
 ```

@@ -23,7 +23,9 @@ Skip for: typo fixes, one-file changes with an obvious shape, pure questions.
 1. **Restate** the request in one sentence. If you cannot, ask.
 2. **Surface assumptions** and mark each one `[default]` (you will proceed
    with it) or `[needs answer]` (the design changes depending on it). Ask at
-   most 3 questions, and only `[needs answer]` ones.
+   most 3 questions, and only `[needs answer]` ones. When the user cannot
+   answer right now, still tag `[needs answer]` and proceed with the stated
+   default.
 3. **Define acceptance**: numbered, user-visible, testable. Include what
    must NOT regress, not only what must work.
 4. **Scope**: in / out. Out-of-scope ideas go to a "later" list, never
@@ -67,6 +69,8 @@ SLICES:
 - Do not name files, APIs or technologies unless the choice is already
   fixed or is itself the question.
 - An unknown with a big blast radius becomes a spike slice, not a guess.
+- The template is a floor, not a ceiling: add the sections the problem
+  needs (API, storage, rollout, threat model).
 - Stop after the spec: for non-trivial work, wait for approval before
   implementing. The approved spec becomes the INTENT/ACCEPTANCE block of the
   `change-validation` report.
