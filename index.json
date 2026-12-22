@@ -5,6 +5,7 @@
     { "name": "project-review", "version": "1", "files": ["SKILL.md"] },
     { "name": "github-release", "version": "2", "files": ["SKILL.md"] },
     { "name": "spec", "version": "1", "files": ["SKILL.md"] },
-    { "name": "debugging", "version": "1", "files": ["SKILL.md"] }
+    { "name": "debugging", "version": "1", "files": ["SKILL.md"] },
+    { "name": "handoff", "version": "1", "files": ["SKILL.md"] }
   ]
 }

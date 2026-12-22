@@ -5,7 +5,7 @@
 Reusable **skills** for the [OpenCode](https://opencode.ai) agent: written
 procedures it loads on demand instead of carrying them in every prompt.
 
-Six skills and one command:
+Seven skills and three commands:
 
 | Skill | What it does |
 |---|---|
@@ -15,7 +15,10 @@ Six skills and one command:
 | [`change-validation`](change-validation/SKILL.md) | Gates each unit of work: acceptance criteria, tests, self-review, a 2-minute manual check and a ship/needs-work verdict |
 | [`project-review`](project-review/SKILL.md) | Whole-project health review across progress, security, bugs, UX/AX and release readiness, ranked into `FOLLOW_UP_IDEAS.md` with next-action chips |
 | [`github-release`](github-release/SKILL.md) | Standard operating procedure for shipping a project to GitHub: pre-flight, docs, licence, data exclusions, release page, board |
+| [`handoff`](handoff/SKILL.md) | Ends a session with a HANDOFF.md the next one can resume from: state, exact next step, decisions, dead ends, commands |
 | [`/review`](commands/review.md) | Slash command that triggers the project review |
+| [`/ship`](commands/ship.md) | Slash command that runs the GitHub release SOP, or a single step of it |
+| [`/ux`](commands/ux.md) | Slash command that runs the UX review on a screen or flow |
 
 ## What is a skill?
 
@@ -40,18 +43,18 @@ Global (all projects), Windows PowerShell:
 git clone https://github.com/MoistMalone76/opencode-skills.git
 Copy-Item -Recurse opencode-skills\spec, opencode-skills\debugging, `
     opencode-skills\ux-review, opencode-skills\change-validation, `
-    opencode-skills\project-review, opencode-skills\github-release `
-    "$HOME\.config\opencode\skills\"
-Copy-Item opencode-skills\commands\review.md "$HOME\.config\opencode\commands\"
+    opencode-skills\project-review, opencode-skills\github-release, `
+    opencode-skills\handoff "$HOME\.config\opencode\skills\"
+Copy-Item opencode-skills\commands\*.md "$HOME\.config\opencode\commands\"
 ```
 
 macOS / Linux:
 
 ```sh
 git clone https://github.com/MoistMalone76/opencode-skills.git
-cp -r opencode-skills/{spec,debugging,ux-review,change-validation,project-review,github-release} \
+cp -r opencode-skills/{spec,debugging,ux-review,change-validation,project-review,github-release,handoff} \
     ~/.config/opencode/skills/
-cp opencode-skills/commands/review.md ~/.config/opencode/commands/
+cp opencode-skills/commands/*.md ~/.config/opencode/commands/
 ```
 
 Or keep them per project by copying into `.opencode/skills/` instead. You can
@@ -84,6 +87,7 @@ change-validation   after each unit of work  ->  report + verdict
 project-review      at a milestone / /review ->  ranked FOLLOW_UP_IDEAS.md
 github-release      when publishing          ->  repo, release, board
 ux-review           inside UI work           ->  usability + accessibility pass
+handoff             end of session           ->  HANDOFF.md for the next one
 ```
 
 Examples of the real output each one produces are in
@@ -99,7 +103,10 @@ opencode-skills/
   change-validation/SKILL.md
   project-review/SKILL.md
   github-release/SKILL.md
+  handoff/SKILL.md
   commands/review.md        the /review slash command
+  commands/ship.md          the /ship slash command
+  commands/ux.md            the /ux slash command
   index.json                remote catalog for the `skills` config array
   docs/
     INSTALL.md              install, update, remove, frontmatter reference
