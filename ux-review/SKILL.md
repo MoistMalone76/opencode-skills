@@ -1,6 +1,6 @@
 ---
 name: UX Review
-description: Review or design a user interface with UX laws, heuristics and accessibility (WCAG 2.2 AA). Use for UI/UX changes, new screens, usability feedback, or interface polish in any project.
+description: Review or design a user interface with a workflow checklist and accessibility baseline (WCAG 2.2 AA). Use for UI/UX changes, new screens, usability feedback, or interface polish in any project.
 ---
 
 # UX Review
@@ -8,7 +8,7 @@ description: Review or design a user interface with UX laws, heuristics and acce
 Apply these when designing or reviewing any interface: web app, desktop
 tool, dashboard, map, or CLI output.
 
-## First principles
+## House rules
 
 - The user's goal, not the widget, is the unit of design. Name the task
   before styling anything.
@@ -16,59 +16,17 @@ tool, dashboard, map, or CLI output.
   modelled, planning-grade).
 - Prefer preventing an error to explaining it, and explaining it to
   silently correcting it.
-
-## The laws, with the rule they imply
-
-### Time and feedback
-- **Doherty threshold**: acknowledge input in under ~400 ms. Anything
-  longer needs a progress indicator and a cancel path.
-- **Goal-gradient**: show remaining work. A progress bar beats a spinner
-  for jobs of known length.
-- **Peak-end rule**: end flows with a clear result and a next step, not an
-  error dump or a blank screen.
-
-### Choice and effort
-- **Hick's law**: fewer simultaneous choices. Advanced options go behind
-  progressive disclosure.
-- **Fitts's law**: primary actions large and close; small or destructive
-  targets separated from them.
-- **Miller's chunking**: group dense forms into labelled blocks of about
-  5-7 items.
-- **Tesler's law**: complexity has to live somewhere - put it in defaults
-  and the engine, not on the user.
-
-### Memory and attention
-- **Recognition over recall**: show current values, units and derived
-  hints next to the inputs; offer history and presets.
-- **Jakob's law**: follow platform and domain conventions (maps behave
-  like maps, tables like tables).
-- **Von Restorff**: one highlighted element per view; do not compete with
-  it.
-- **Serial position**: put the primary action where it is expected and the
-  result where it is read.
-
-### Perception (Gestalt)
-- **Proximity and common region**: group with layout, not only borders.
-- **Similarity**: one visual language per meaning (engine values vs UI
-  chrome; status colours always mean the same thing).
-
-### Errors and trust
-- **Error prevention > recovery > messages.** A message names the field,
-  the value and the fix.
+- Acknowledge input in under ~400 ms; anything longer needs a progress
+  indicator and a cancel path.
 - Never discard what the user typed because a request failed.
-- **Aesthetic-usability effect**: consistency earns trust, but polish
-  must never hide uncertainty or missing data.
-- **Postel's law**: permissive input, strict output (accept sloppy
-  coordinates, normalise them).
-
-### Accessibility (baseline, not a feature)
-- WCAG 2.2 AA: 4.5:1 text contrast, visible focus, full keyboard paths,
-  labelled controls, `aria-live` status regions.
-- Never encode meaning in colour alone; add shape, pattern, outline or
-  text.
-- Respect `prefers-reduced-motion`; animation must be pausable.
-- Touch targets >= 24 px (WCAG 2.2 AA); 44 px recommended for comfort.
-  Zoom allowed, no timing traps.
+- Fewer simultaneous choices; put advanced options behind progressive
+  disclosure.
+- Primary actions large and close; small or destructive targets
+  separated from them.
+- One highlighted element per view; status colours always mean the same
+  thing.
+- Permissive input, strict output: accept sloppy coordinates, normalise
+  them, never emit them.
 
 ## Review workflow
 
@@ -84,6 +42,17 @@ tool, dashboard, map, or CLI output.
    labels, contrast, screen-reader semantics.
 6. **Density pass**: can the user answer "where, what, how good, why"
    from one screen?
+
+## Accessibility baseline (WCAG 2.2 AA)
+
+- Text contrast 4.5:1 (3:1 for large text); non-text UI components 3:1.
+- Visible focus, full keyboard paths, labelled controls, `aria-live`
+  status regions.
+- Never encode meaning in colour alone; add shape, pattern, outline or
+  text.
+- Respect `prefers-reduced-motion`; animation must be pausable.
+- Touch targets >= 24 px; 44 px recommended. Zoom allowed, no timing
+  traps.
 
 ## Fast checklist
 

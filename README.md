@@ -10,7 +10,7 @@ Five skills and one command:
 | Skill | What it does |
 |---|---|
 | [`spec`](spec/SKILL.md) | Turns a vague request into an agreed spec before coding: intent, assumptions, testable acceptance criteria, scope, risks and a sliced plan |
-| [`ux-review`](ux-review/SKILL.md) | Reviews an interface against UX laws, heuristics and WCAG 2.2 AA accessibility |
+| [`ux-review`](ux-review/SKILL.md) | Reviews or designs an interface with a workflow checklist and WCAG 2.2 AA accessibility baseline |
 | [`change-validation`](change-validation/SKILL.md) | Gates each unit of work: acceptance criteria, tests, self-review, a 2-minute manual check and a ship/needs-work verdict |
 | [`project-review`](project-review/SKILL.md) | Whole-project health review across progress, security, bugs, UX/AX and release readiness, ranked into `FOLLOW_UP_IDEAS.md` with next-action chips |
 | [`github-release`](github-release/SKILL.md) | Standard operating procedure for shipping a project to GitHub: pre-flight, docs, licence, data exclusions, release page, board |
