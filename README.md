@@ -5,11 +5,12 @@
 Reusable **skills** for the [OpenCode](https://opencode.ai) agent: written
 procedures it loads on demand instead of carrying them in every prompt.
 
-Five skills and one command:
+Six skills and one command:
 
 | Skill | What it does |
 |---|---|
 | [`spec`](spec/SKILL.md) | Turns a vague request into an agreed spec before coding: intent, assumptions, testable acceptance criteria, scope, risks and a sliced plan |
+| [`debugging`](debugging/SKILL.md) | Finds the root cause of a failure: reproduce, minimize, locate, hypothesize, fix the cause, regression test |
 | [`ux-review`](ux-review/SKILL.md) | Reviews or designs an interface with a workflow checklist and WCAG 2.2 AA accessibility baseline |
 | [`change-validation`](change-validation/SKILL.md) | Gates each unit of work: acceptance criteria, tests, self-review, a 2-minute manual check and a ship/needs-work verdict |
 | [`project-review`](project-review/SKILL.md) | Whole-project health review across progress, security, bugs, UX/AX and release readiness, ranked into `FOLLOW_UP_IDEAS.md` with next-action chips |
@@ -37,9 +38,10 @@ Global (all projects), Windows PowerShell:
 
 ```powershell
 git clone https://github.com/MoistMalone76/opencode-skills.git
-Copy-Item -Recurse opencode-skills\ux-review, opencode-skills\change-validation, `
-    opencode-skills\project-review, opencode-skills\github-release, `
-    opencode-skills\spec "$HOME\.config\opencode\skills\"
+Copy-Item -Recurse opencode-skills\spec, opencode-skills\debugging, `
+    opencode-skills\ux-review, opencode-skills\change-validation, `
+    opencode-skills\project-review, opencode-skills\github-release `
+    "$HOME\.config\opencode\skills\"
 Copy-Item opencode-skills\commands\review.md "$HOME\.config\opencode\commands\"
 ```
 
@@ -47,7 +49,7 @@ macOS / Linux:
 
 ```sh
 git clone https://github.com/MoistMalone76/opencode-skills.git
-cp -r opencode-skills/{spec,ux-review,change-validation,project-review,github-release} \
+cp -r opencode-skills/{spec,debugging,ux-review,change-validation,project-review,github-release} \
     ~/.config/opencode/skills/
 cp opencode-skills/commands/review.md ~/.config/opencode/commands/
 ```
@@ -77,6 +79,7 @@ Typical loop:
 
 ```
 spec                before starting          ->  agreed acceptance criteria
+debugging           when something fails     ->  root cause + regression test
 change-validation   after each unit of work  ->  report + verdict
 project-review      at a milestone / /review ->  ranked FOLLOW_UP_IDEAS.md
 github-release      when publishing          ->  repo, release, board
@@ -91,6 +94,7 @@ Examples of the real output each one produces are in
 ```
 opencode-skills/
   spec/SKILL.md
+  debugging/SKILL.md
   ux-review/SKILL.md
   change-validation/SKILL.md
   project-review/SKILL.md
