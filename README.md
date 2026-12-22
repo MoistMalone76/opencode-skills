@@ -112,6 +112,8 @@ opencode-skills/
   commands/ship.md          the /ship slash command
   commands/ux.md            the /ux slash command
   index.json                remote catalog for the `skills` config array
+  tools/check-consistency.ps1  local + CI consistency check
+  .github/workflows/check.yml   runs it on push
   docs/
     INSTALL.md              install, update, remove, frontmatter reference
     EXAMPLES.md             real reports produced by these skills

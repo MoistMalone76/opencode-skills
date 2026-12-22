@@ -2,16 +2,25 @@
 
 ## Already done
 
-- `spec` skill - vague request to agreed spec.
-- `debugging` skill - root cause, fix, regression test.
-- `test-authoring` skill - house style for writing tests.
-- `handoff` skill - HANDOFF.md for the next session.
+- Eight skills and three commands shipped: spec, debugging, test-authoring,
+  handoff, ux-review, change-validation, project-review, github-release;
+  /review, /ship, /ux.
 - `references/security.md` in project-review - deep security checklist.
-- `/ship` and `/ux` commands - github-release and ux-review one keystroke away.
+- Consistency check script + CI (`tools/check-consistency.ps1`,
+  `.github/workflows/check.yml`).
+- `docs/EXAMPLES.md` refreshed - every skill now has an example.
+- `docs/banner.svg` refreshed - all eight skills.
+- `spec` clarified after an A/B (template is a floor; [needs answer] still
+  applies when the user cannot answer).
 - `ux-review` trimmed after an A/B showed the baseline matched it on 10/10
-  seeded defects; the skill now keeps only the workflow checklist.
+  seeded defects.
 
 ## Still open, ranked by value
 
-Nothing open. New ideas go here first, and only get built if an A/B shows
-they add something the baseline does not already do.
+1. **Single source for install commands.** Duplicated in README (PowerShell
+   + sh) and INSTALL (PowerShell + sh) - every new skill needs 4 edits.
+   `[health]` (M)
+2. **Cut a v0.1.0 release and tag.** Catalog users pull `main` directly, so
+   there is no rollback point today. `[release]` (S)
+
+The highest value for the least effort is likely 2.

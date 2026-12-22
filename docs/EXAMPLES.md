@@ -1,7 +1,8 @@
 # Examples
 
-Real output from applying these skills to the [rfgap](https://github.com/MoistMalone76/rfgap)
-project. Trimmed only where noted.
+Real output from applying these skills, mostly on the [rfgap](https://github.com/MoistMalone76/rfgap)
+project; the newer examples come from the opencode-skills work itself.
+Trimmed only where noted.
 
 ## change-validation
 
@@ -106,3 +107,97 @@ The SOP applied to rfgap produced:
 - public repo, release `v0.1.0`, topics, project board, Dependabot and CodeQL
 
 Result: https://github.com/MoistMalone76/rfgap
+
+## spec
+
+For "share radar scan results with colleagues" (rfgap), written before any
+code (trimmed):
+
+```markdown
+INTENT: hand a completed coverage run to a colleague as one portable file
+that opens as a report in any browser, or reopens in rfgap as the same
+result - no DEM data, no re-run.
+
+ACCEPTANCE:
+  1. Share result is available with a completed run, disabled (with a
+     reason) while running or stale.
+  2. One downloaded file; no network request leaves the machine.
+  3. The HTML opens offline from file:// with no external requests.
+  4. Import restores the same margins, gap counts and polygons, with no
+     /api/coverage call.
+  NOT: scenario import/export, CSV/GeoJSON exports, normal runs, the 3-D map.
+
+ASSUMPTIONS:
+  - [default] colleagues often do not have rfgap installed.
+  - [needs answer] hosted share links or files?
+    (proceeding with: file; links need auth)
+
+SLICES:
+  1. schema + fixtures -> verify: tests/test_share.py green
+  2. HTML report with embedded bundle -> verify: offline open + round trip
+  3. export API -> verify: API tests + curl example in docs/USAGE.md
+```
+
+An A/B against the same request without the skill produced a richer document
+but broke the rules: 10 questions instead of 3, no `NOT:` regressions, no
+per-slice verify steps.
+
+## debugging
+
+From the A/B run on a small pricing module (fails in the suite, passes alone):
+
+```
+BUG: test_new_cart_is_empty fails: a brand-new Cart() has total() == 3.0
+     instead of 0 (AssertionError: 3.0 != 0), depending on test order.
+ROOT CAUSE: cart.py:2 - mutable default argument __init__(items=[])
+     creates one list at definition time that every Cart() shares.
+FIX: None sentinel - self.items = list(items) if items is not None else [].
+TEST: test_cart.TestCart.test_new_cart_is_empty (test file unmodified).
+RULED OUT: total() arithmetic and clear(); the 3.0 came from shared state.
+```
+
+## test-authoring
+
+Applied to an untested pricing module (26 tests, stdlib unittest):
+
+- boundary tests at the tier edges:
+  `test_ten_units_get_ten_percent_off` and
+  `test_fifty_units_get_twenty_percent_off` failed against the code - both
+  were real bugs (the docstring says `>=`, the code used `>`).
+- the assertions were left asserting the documented contract, not weakened
+  to match the buggy behaviour.
+- `load_rates` covered for CSV parsing, header-only files, UTF-8 codes and
+  a missing file raising `FileNotFoundError`.
+
+Result: 24 passed, 2 failed - an honest red suite that reported the bugs.
+
+## handoff
+
+The end-of-session file for the work that produced this repository
+(trimmed):
+
+```markdown
+# Handoff - opencode-skills - 2026-12-22
+
+## State
+- Done: 8 skills + 3 commands shipped; consistency script + CI written
+  and verified (green locally, red on a seeded drift).
+- In flight: EXAMPLES refresh - uncommitted in C:\Projects\opencode-skills.
+- Not started: single-source install commands, v0.1.0 release, banner.svg.
+
+## Next step
+1. Commit or keep holding the uncommitted changes.
+   verify with: powershell -File tools\check-consistency.ps1
+
+## Decisions
+- A skill earns its place only if an A/B against the baseline model shows a
+  delta; knowledge-heavy skills get trimmed to their workflow.
+
+## Dead ends
+- A WCAG fact inside ux-review aged badly (44 px is AAA, AA is 24 px) -
+  general knowledge belongs in the model, not in a skill.
+
+## Commands
+- check: powershell -NoProfile -File tools\check-consistency.ps1
+```
+
