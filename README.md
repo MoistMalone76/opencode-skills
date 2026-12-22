@@ -38,29 +38,11 @@ skills/
 
 ## Install
 
-Global (all projects), Windows PowerShell:
+Copy the skill folders into `~/.config/opencode/skills` (global) or
+`.opencode/skills` (per project), with the commands alongside - the exact
+PowerShell and sh commands are in [docs/INSTALL.md](docs/INSTALL.md).
 
-```powershell
-git clone https://github.com/MoistMalone76/opencode-skills.git
-Copy-Item -Recurse opencode-skills\spec, opencode-skills\debugging, `
-    opencode-skills\test-authoring, opencode-skills\ux-review, `
-    opencode-skills\change-validation, opencode-skills\project-review, `
-    opencode-skills\github-release, opencode-skills\handoff `
-    "$HOME\.config\opencode\skills\"
-Copy-Item opencode-skills\commands\*.md "$HOME\.config\opencode\commands\"
-```
-
-macOS / Linux:
-
-```sh
-git clone https://github.com/MoistMalone76/opencode-skills.git
-cp -r opencode-skills/{spec,debugging,test-authoring,ux-review,change-validation,project-review,github-release,handoff} \
-    ~/.config/opencode/skills/
-cp opencode-skills/commands/*.md ~/.config/opencode/commands/
-```
-
-Or keep them per project by copying into `.opencode/skills/` instead. You can
-also use this repository as a remote skills catalog - it ships an
+You can also use this repository as a remote skills catalog - it ships an
 `index.json`:
 
 ```jsonc

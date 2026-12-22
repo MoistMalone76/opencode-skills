@@ -11,6 +11,7 @@
 - `docs/EXAMPLES.md` refreshed - every skill now has an example.
 - `docs/banner.svg` refreshed - all eight skills.
 - `v0.1.0` released and tagged.
+- Install commands now live only in `docs/INSTALL.md`; README links to it.
 - `spec` clarified after an A/B (template is a floor; [needs answer] still
   applies when the user cannot answer).
 - `ux-review` trimmed after an A/B showed the baseline matched it on 10/10
@@ -18,8 +19,5 @@
 
 ## Still open, ranked by value
 
-1. **Single source for install commands.** Duplicated in README (PowerShell
-   + sh) and INSTALL (PowerShell + sh) - every new skill needs 4 edits.
-   `[health]` (M)
-
-The highest value for the least effort is likely 1.
+Nothing open. New ideas go here first, and only get built if an A/B shows
+they add something the baseline does not already do.
