@@ -13,7 +13,28 @@ lowest to highest precedence:
 
 On Windows, `~/.config/opencode` is `C:\Users\<you>\.config\opencode`.
 
-## Copy the folders (simplest)
+## Script (recommended)
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/MoistMalone76/opencode-skills.git
+.\opencode-skills\tools\install.ps1            # first install
+.\opencode-skills\tools\install.ps1 -Update    # after git pull
+```
+
+macOS / Linux:
+
+```sh
+git clone https://github.com/MoistMalone76/opencode-skills.git
+sh opencode-skills/tools/install.sh            # first install
+sh opencode-skills/tools/install.sh --update   # after git pull
+```
+
+Files that differ from the repository are left alone unless you pass
+`-Update` / `--update`; `-WhatIf` previews what would happen.
+
+## Copy the folders (manual)
 
 Windows PowerShell:
 

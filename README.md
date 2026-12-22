@@ -38,9 +38,17 @@ skills/
 
 ## Install
 
-Copy the skill folders into `~/.config/opencode/skills` (global) or
-`.opencode/skills` (per project), with the commands alongside - the exact
-PowerShell and sh commands are in [docs/INSTALL.md](docs/INSTALL.md).
+Run the installer from a clone - it copies every skill and command, and
+re-syncs later with `-Update` / `--update`:
+
+```powershell
+git clone https://github.com/MoistMalone76/opencode-skills.git
+.\opencode-skills\tools\install.ps1
+```
+
+Or copy the folders by hand into `~/.config/opencode/skills` (global) or
+`.opencode/skills` (per project) - the exact commands are in
+[docs/INSTALL.md](docs/INSTALL.md).
 
 You can also use this repository as a remote skills catalog - it ships an
 `index.json`:
@@ -95,6 +103,8 @@ opencode-skills/
   commands/ux.md            the /ux slash command
   index.json                remote catalog for the `skills` config array
   tools/check-consistency.ps1  local + CI consistency check
+  tools/install.ps1            install / update the skills (Windows)
+  tools/install.sh             same for macOS / Linux
   .github/workflows/check.yml   runs it on push
   docs/
     INSTALL.md              install, update, remove, frontmatter reference

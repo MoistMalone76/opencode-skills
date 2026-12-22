@@ -12,6 +12,8 @@
 - `docs/banner.svg` refreshed - all eight skills.
 - `v0.1.0` released and tagged.
 - Install commands now live only in `docs/INSTALL.md`; README links to it.
+- Install/sync scripts (`tools/install.ps1`, `tools/install.sh`) - copy or
+  update everything, with drift detection.
 - `spec` clarified after an A/B (template is a floor; [needs answer] still
   applies when the user cannot answer).
 - `ux-review` trimmed after an A/B showed the baseline matched it on 10/10
