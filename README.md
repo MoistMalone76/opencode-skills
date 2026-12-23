@@ -10,7 +10,7 @@ procedures it loads on demand instead of carrying them in every prompt.
 *How a session with the skills looks: measured A/B results, then a question
 with the next actions to pick from.*
 
-Eleven skills and three commands:
+Twelve skills and three commands:
 
 | Skill | What it does |
 |---|---|
@@ -25,6 +25,7 @@ Eleven skills and three commands:
 | [`project-review`](project-review/SKILL.md) | Whole-project health review across progress, security, bugs, UX/AX and release readiness, ranked into `FOLLOW_UP_IDEAS.md` with next-action chips |
 | [`github-release`](github-release/SKILL.md) | Standard operating procedure for shipping a project to GitHub: pre-flight, docs, licence, data exclusions, release page, board |
 | [`handoff`](handoff/SKILL.md) | Ends a session with a HANDOFF.md the next one can resume from: state, exact next step, decisions, dead ends, commands |
+| [`promo`](promo/SKILL.md) | Builds promo visuals from the real interface - live capture if reachable, faithful mock with real content if not; never an abstract diagram |
 | [`/review`](commands/review.md) | Slash command that triggers the project review |
 | [`/ship`](commands/ship.md) | Slash command that runs the GitHub release SOP, or a single step of it |
 | [`/ux`](commands/ux.md) | Slash command that runs the UX review on a screen or flow |
@@ -128,6 +129,7 @@ opencode-skills/
   project-review/references/security.md
   github-release/SKILL.md
   handoff/SKILL.md
+  promo/SKILL.md
   commands/review.md        the /review slash command
   commands/ship.md          the /ship slash command
   commands/ux.md            the /ux slash command
