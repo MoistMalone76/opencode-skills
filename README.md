@@ -5,6 +5,11 @@
 Reusable **skills** for the [OpenCode](https://opencode.ai) agent: written
 procedures it loads on demand instead of carrying them in every prompt.
 
+![A session using the skills: measured A/B results, then a question with next steps](docs/promo-session.png)
+
+*How a session with the skills looks: measured A/B results, then a question
+with the next actions to pick from.*
+
 Eleven skills and three commands:
 
 | Skill | What it does |
