@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode Skills - interactive map</title>
+<style>
+  :root {
+    --bg: #0b1220; --card: #0f172a; --line: #1e293b; --text: #e2e8f0;
+    --muted: #8fa3bf; --cyan: #38bdf8; --green: #46c46b; --amber: #f5a623;
+    --violet: #c084fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  header { padding: 28px 32px 8px; }
+  h1 {
+    margin: 0; font: 38px Georgia, serif; display: flex; align-items: center;
+    gap: 14px;
+  }
+  h1 .dot {
+    width: 18px; height: 18px; border-radius: 50%; background: var(--cyan);
+    box-shadow: 0 0 0 6px rgba(56,189,248,.2);
+  }
+  .sub {
+    margin: 8px 0 0; color: var(--muted); font-size: 14px;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  #search {
+    margin-top: 18px; width: min(340px, 100%); padding: 8px 12px;
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px; font: inherit;
+  }
+  #search:focus-visible, button:focus-visible {
+    outline: 2px solid var(--cyan); outline-offset: 2px;
+  }
+  main {
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 28px; padding: 20px 32px 32px; align-items: start;
+  }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .label {
+    color: var(--muted); font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; margin: 18px 0 8px;
+  }
+  .loop, .support { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .arrow { color: var(--muted); }
+  .node {
+    padding: 8px 12px; background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-left: 4px solid var(--muted);
+    border-radius: 8px; font: inherit; cursor: pointer;
+    max-width: 100%; overflow-wrap: anywhere; text-align: left;
+  }
+  .node:hover { border-color: #33415a; }
+  .node[aria-pressed="true"] {
+    background: #16223a; border-color: var(--cyan);
+  }
+  .node.plain { cursor: default; color: var(--muted); border-left-color: transparent; }
+  .node.small { font-size: 13px; padding: 6px 10px; }
+  .node.hidden { display: none; }
+  .return { color: var(--muted); font-size: 13px; margin: 6px 0 0 4px; }
+  #detail {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px 20px; position: sticky; top: 20px;
+  }
+  #detail h2 { margin: 0 0 2px; font-size: 22px; }
+  #detail .phase {
+    display: inline-block; font-size: 11px; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+  }
+  #detail p { margin: 10px 0; }
+  #detail .k { color: var(--muted); font-size: 12px; letter-spacing: 1px;
+    text-transform: uppercase; margin-top: 14px; }
+  .chip {
+    display: inline-block; margin: 3px 4px 0 0; padding: 3px 9px;
+    background: #0b1220; color: var(--cyan); border: 1px solid var(--line);
+    border-radius: 999px; font: 12px "Segoe UI", sans-serif; cursor: pointer;
+  }
+  .chip.static { color: var(--muted); cursor: default; }
+  #detail .hint { color: var(--muted); }
+  footer {
+    padding: 0 32px 28px; color: var(--muted); font-size: 13px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="dot"></span>OpenCode Skills</h1>
+  <p class="sub">Reusable procedures for the OpenCode agent</p>
+  <input id="search" type="search" placeholder="Filter skills&hellip;" aria-label="Filter skills">
+</header>
+<main>
+  <section aria-label="Skill map">
+    <div class="label">The workflow</div>
+    <div class="loop" id="loop"></div>
+    <p class="return">&#8634; the next session starts from the handoff</p>
+    <div class="label">Loaded on call while building</div>
+    <div class="support" id="support"></div>
+  </section>
+  <aside id="detail" aria-live="polite">
+    <p class="hint">Select a skill to see what it does, when to use it and what it pairs with.</p>
+  </aside>
+</main>
+<footer>
+  <span>github.com/MoistMalone76/opencode-skills</span>
+  <span>11 skills &middot; 3 commands &middot; MIT</span>
+</footer>
+<script>
+const SKILLS = {
+  spec: { name: "Spec", phase: "plan", color: "#38bdf8",
+    short: "Turn a vague request into an agreed spec",
+    body: "Restates the intent, surfaces assumptions ([default] vs [needs answer]), defines testable acceptance criteria including what must NOT regress, then scope, risks, a test plan and independently verifiable slices.",
+    when: "Before non-trivial features, ambiguous requests, or when the user says plan or spec this.",
+    pairs: ["change-validation"] },
+  debugging: { name: "Debugging", phase: "build support", color: "#f5a623",
+    short: "Find the root cause, fix it, regression test",
+    body: "Reproduce, read the error, minimize, locate by bisecting time/code/data, one falsifiable hypothesis at a time, fix the cause not the symptom, then add the regression test.",
+    when: "A test, build or behaviour fails, or something is flaky or wrong.",
+    pairs: ["test-authoring", "change-validation"] },
+  "test-authoring": { name: "Test Authoring", phase: "build support", color: "#f5a623",
+    short: "House style for writing tests",
+    body: "What deserves a test (boundaries, error paths, contracts, regressions), one behaviour per test with a naming scheme, deterministic data, data-dependent tests skip never fail, and a flaky test is a bug.",
+    when: "Adding tests for a feature or a fixed bug, or when a behaviour is untested.",
+    pairs: ["debugging", "change-validation"] },
+  perf: { name: "Perf", phase: "build support", color: "#f5a623",
+    short: "Measure, profile, change one thing, re-measure",
+    body: "Defines the metric, takes a baseline with n runs, profiles instead of guessing, finds the hot path, changes one thing, re-measures with numbers and guards the win with a benchmark.",
+    when: "Something is slow, or a change might make it slower.",
+    pairs: ["change-validation"] },
+  "data-quality": { name: "Data Quality", phase: "build support", color: "#f5a623",
+    short: "Validate a dataset before using it",
+    body: "Identifies source, licence, checksum and version; checks shape, units, ranges, missing values, duplicates, CRS and time; cross-checks totals; gives a per-column verdict (usable, caveat, exclude).",
+    when: "Before analysis or ingestion, or when numbers look wrong.",
+    pairs: ["project-review"] },
+  "change-validation": { name: "Change Validation", phase: "validate", color: "#46c46b",
+    short: "Evidence, tests and a verdict before saying done",
+    body: "Tiered by risk (quick, standard, deep): plan with acceptance criteria, run the suite and the real end-to-end path, self-review the diff, then report with test counts, a 2-minute try-it and a ship/needs-work verdict.",
+    when: "After every unit of work, before reporting back.",
+    pairs: ["debugging", "test-authoring", "ux-review"] },
+  "project-review": { name: "Project Review", phase: "review", color: "#f5a623",
+    short: "Whole-project audit into ranked next steps",
+    body: "Read-only review across progress, bugs, security, UX/AX, health and release readiness, tagged and evidenced, rewritten into a living FOLLOW_UP_IDEAS.md with next-action chips.",
+    when: "On request, at a milestone, or before a release.",
+    pairs: ["ux-review", "github-release"], command: "/review" },
+  "github-release": { name: "GitHub Release", phase: "ship", color: "#c084fc",
+    short: "The SOP for shipping a project to GitHub",
+    body: "Pre-flight (root, suite green, fresh-clone run, secret scan, data exclusions, licence), the docs package, local git, repository creation, release page, project board and a final verification checklist.",
+    when: "Whenever a project is prepared for, or pushed to, GitHub.",
+    pairs: ["project-review"], command: "/ship" },
+  handoff: { name: "Handoff", phase: "handoff", color: "#8fa3bf",
+    short: "HANDOFF.md so the next session can resume",
+    body: "Writes state (done, in flight, not started), the exact next step with its verify command, decisions, dead ends, open questions and commands - 30 to 60 lines, no secrets, pointing instead of pasting.",
+    when: "Ending a session, switching machines, or handing work to another agent.",
+    pairs: ["spec"] },
+  "ux-review": { name: "UX Review", phase: "review support", color: "#f5a623",
+    short: "Interface review with WCAG 2.2 AA baseline",
+    body: "Runs the automated checks first, then a six-step pass: task walk, states, data, errors, accessibility and density - backed by house rules, a checklist and tooling.",
+    when: "UI/UX changes, new screens, usability feedback or interface polish.",
+    pairs: ["project-review"], command: "/ux" },
+  "ab-test": { name: "Skill A/B Test", phase: "meta", color: "#38bdf8",
+    short: "Does this skill actually change behaviour?",
+    body: "Isolated arms, identical prompts, seeded traps with an answer key written first, rubric scoring, and the honest verdict rules (n=1 is directional; a 0-1 delta means the task is too easy).",
+    when: "Before trusting, trimming or publishing a skill.",
+    pairs: ["project-review"] }
+};
+const LOOP = ["request", "spec", "implement", "change-validation",
+              "project-review", "github-release", "handoff"];
+const PLAIN = { request: "Request", implement: "Implement" };
+const SUPPORT = ["debugging", "test-authoring", "perf", "data-quality",
+                 "ux-review", "ab-test"];
+
+const detail = document.getElementById("detail");
+const buttons = [];
+
+function select(id, button) {
+  const s = SKILLS[id];
+  for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+  const pairs = s.pairs.map(p =>
+    `<button class="chip" data-id="${p}">${SKILLS[p].name}</button>`).join("");
+  const cmd = s.command
+    ? `<span class="chip static">${s.command}</span>` : "";
+  detail.innerHTML = `
+    <h2>${s.name}</h2>
+    <span class="phase">${s.phase}</span>
+    <p><strong>${s.short}.</strong></p>
+    <p>${s.body}</p>
+    <div class="k">When</div><p>${s.when}</p>
+    <div class="k">Command</div><p>${cmd || '<span class="hint">none</span>'}</p>
+    <div class="k">Pairs with</div><p>${pairs}</p>`;
+  for (const chip of detail.querySelectorAll(".chip[data-id]")) {
+    chip.addEventListener("click", () => {
+      const target = buttons.find(b => b.dataset.id === chip.dataset.id);
+      if (target) { target.click(); target.scrollIntoView({ block: "nearest" }); }
+    });
+  }
+}
+
+function node(id, small) {
+  const s = SKILLS[id];
+  const b = document.createElement("button");
+  b.className = "node" + (small ? " small" : "");
+  b.textContent = s.name;
+  b.style.borderLeftColor = s.color;
+  b.dataset.id = id;
+  b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => select(id, b));
+  buttons.push(b);
+  return b;
+}
+
+const loop = document.getElementById("loop");
+LOOP.forEach((id, i) => {
+  if (i) loop.append(Object.assign(document.createElement("span"),
+    { className: "arrow", textContent: "\u2192" }));
+  if (SKILLS[id]) {
+    loop.append(node(id));
+  } else {
+    const span = document.createElement("span");
+    span.className = "node plain";
+    span.textContent = PLAIN[id];
+    loop.append(span);
+  }
+});
+
+const support = document.getElementById("support");
+for (const id of SUPPORT) support.append(node(id, true));
+
+document.getElementById("search").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  for (const b of buttons) {
+    const s = SKILLS[b.dataset.id];
+    const hit = !q || (s.name + " " + s.short + " " + s.body)
+      .toLowerCase().includes(q);
+    b.classList.toggle("hidden", !hit);
+  }
+});
+</script>
+</body>
+</html>

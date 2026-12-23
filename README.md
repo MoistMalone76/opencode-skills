@@ -85,6 +85,25 @@ ux-review           inside UI work           ->  usability + accessibility pass
 handoff             end of session           ->  HANDOFF.md for the next one
 ```
 
+The same loop as a diagram:
+
+```mermaid
+flowchart LR
+    R([Request]) --> S[spec]
+    S --> I[Implement]
+    I --> C[change-validation]
+    C -->|needs work| I
+    C -->|ship| P["project-review<br/>/review"]
+    P --> G["github-release<br/>/ship"]
+    G --> H[handoff]
+    H -. next session .-> R
+    I -.-> D[debugging]
+    I -.-> T[test-authoring]
+    I -.-> F[perf]
+    I -.-> Q[data-quality]
+    P -.-> U["ux-review<br/>/ux"]
+```
+
 Examples of the real output each one produces are in
 [docs/EXAMPLES.md](docs/EXAMPLES.md).
 
@@ -115,6 +134,7 @@ opencode-skills/
   docs/
     INSTALL.md              install, update, remove, frontmatter reference
     EXAMPLES.md             real reports produced by these skills
+    visualiser.html         interactive skill map (open in a browser)
     banner.svg
 ```
 
