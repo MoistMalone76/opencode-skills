@@ -2,8 +2,8 @@
   "skills": [
     { "name": "ux-review", "version": "4", "files": ["SKILL.md"] },
     { "name": "change-validation", "version": "2", "files": ["SKILL.md"] },
-    { "name": "project-review", "version": "3", "files": ["SKILL.md", "references/security.md"] },
-    { "name": "github-release", "version": "2", "files": ["SKILL.md"] },
+    { "name": "project-review", "version": "4", "files": ["SKILL.md", "references/security.md"] },
+    { "name": "github-release", "version": "3", "files": ["SKILL.md"] },
     { "name": "spec", "version": "2", "files": ["SKILL.md"] },
     { "name": "debugging", "version": "1", "files": ["SKILL.md"] },
     { "name": "handoff", "version": "1", "files": ["SKILL.md"] },
@@ -11,6 +11,7 @@
     { "name": "test-authoring", "version": "1", "files": ["SKILL.md"] },
     { "name": "perf", "version": "1", "files": ["SKILL.md"] },
     { "name": "data-quality", "version": "1", "files": ["SKILL.md"] },
-    { "name": "ab-test", "version": "1", "files": ["SKILL.md"] }
+    { "name": "ab-test", "version": "1", "files": ["SKILL.md"] },
+    { "name": "suggest-next", "version": "1", "files": ["SKILL.md"] }
   ]
 }

@@ -83,6 +83,31 @@ if (Test-Path $localSkills) {
         $ok = (Test-Path $l) -and ((Get-FileHash (Join-Path $Repo "commands/$c")).Hash -eq (Get-FileHash $l).Hash)
         Check "local copy matches: commands/$c" $ok
     }
+
+    # Reverse direction: installed locally but missing from the repo is drift
+    # the repo-based checks above cannot see (e.g. a skill authored only in
+    # the global install and never imported back).
+    # Third-party skills stay out of this repo (our own skills only).
+    $thirdParty = @('the-fool')
+    foreach ($d in Get-ChildItem $localSkills -Directory) {
+        if ($d.Name -in $thirdParty) { continue }
+        Check "repo has global skill: $($d.Name)" ($d.Name -in $skills) "(global-only - import into repo or remove from $localSkills)"
+    }
+    foreach ($s in $skills) {
+        $localRoot = Join-Path $localSkills $s
+        if (Test-Path $localRoot) {
+            foreach ($f in Get-ChildItem $localRoot -Recurse -File) {
+                $rel = $f.FullName.Substring($localRoot.Length).TrimStart('\', '/')
+                Check "repo has file: $s/$rel" (Test-Path (Join-Path (Join-Path $Repo $s) $rel)) "(global-only file - import into repo or remove)"
+            }
+        }
+    }
+    $localCommands = Join-Path $LocalConfig "commands"
+    if (Test-Path $localCommands) {
+        foreach ($c in Get-ChildItem $localCommands -Filter "*.md" -File) {
+            Check "repo has global command: $($c.Name)" ($c.Name -in $commands) "(global-only command - import into repo or remove)"
+        }
+    }
 }
 else {
     Write-Host "SKIP  local config comparison (no $localSkills)"

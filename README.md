@@ -10,7 +10,7 @@ procedures it loads on demand instead of carrying them in every prompt.
 *How a session with the skills looks: measured A/B results, then a question
 with the next actions to pick from.*
 
-Twelve skills and three commands:
+Thirteen skills and three commands:
 
 | Skill | What it does |
 |---|---|
@@ -22,10 +22,11 @@ Twelve skills and three commands:
 | [`ab-test`](ab-test/SKILL.md) | Measures whether a skill changes behaviour: seeded traps, isolated with/without runs, rubric score, honest delta |
 | [`ux-review`](ux-review/SKILL.md) | Reviews or designs an interface with a workflow checklist and WCAG 2.2 AA accessibility baseline |
 | [`change-validation`](change-validation/SKILL.md) | Gates each unit of work: acceptance criteria, tests, self-review, a 2-minute manual check and a ship/needs-work verdict |
-| [`project-review`](project-review/SKILL.md) | Whole-project health review across progress, security, bugs, UX/AX and release readiness, ranked into `FOLLOW_UP_IDEAS.md` with next-action chips |
+| [`project-review`](project-review/SKILL.md) | Whole-project health review across progress, security, bugs, UX/AX and release readiness, ranked into `FOLLOW_UP_IDEAS.md` with next-step options |
 | [`github-release`](github-release/SKILL.md) | Standard operating procedure for shipping a project to GitHub: pre-flight, docs, licence, data exclusions, release page, board |
 | [`handoff`](handoff/SKILL.md) | Ends a session with a HANDOFF.md the next one can resume from: state, exact next step, decisions, dead ends, commands |
 | [`promo`](promo/SKILL.md) | Builds promo visuals from the real interface - live capture if reachable, faithful mock with real content if not; never an abstract diagram |
+| [`suggest-next`](suggest-next/SKILL.md) | Ends a finished task with 2-4 clickable next-step options through the `question` tool - the OpenCode stand-in for Freebuff's follow-up suggestion chips |
 | [`/review`](commands/review.md) | Slash command that triggers the project review |
 | [`/ship`](commands/ship.md) | Slash command that runs the GitHub release SOP, or a single step of it |
 | [`/ux`](commands/ux.md) | Slash command that runs the UX review on a screen or flow |
@@ -130,6 +131,7 @@ opencode-skills/
   github-release/SKILL.md
   handoff/SKILL.md
   promo/SKILL.md
+  suggest-next/SKILL.md
   commands/review.md        the /review slash command
   commands/ship.md          the /ship slash command
   commands/ux.md            the /ux slash command

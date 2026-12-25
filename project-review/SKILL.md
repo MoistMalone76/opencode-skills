@@ -1,6 +1,6 @@
 ---
 name: Project Review
-description: Review the whole project's progress and propose what to do next, covering security, bugs, UX/accessibility, code health and release readiness. Produces a prioritized report, a ranked FOLLOW_UP_IDEAS.md and 2-3 next-action chips. Use on request, at a milestone, or before a GitHub release.
+description: Review the whole project's progress and propose what to do next, covering security, bugs, UX/accessibility, code health and release readiness. Produces a prioritized report, a ranked FOLLOW_UP_IDEAS.md and next-action options (ends with the `suggest-next` skill). Use on request, at a milestone, or before a GitHub release.
 ---
 
 # Project Review
@@ -90,12 +90,7 @@ re-suggest them:
 The highest value for the least effort is likely 1, 2 and 3.
 ```
 
-## End with 2-3 chips
+## End with next steps
 
-Take the top of the ranking and offer short imperative labels (OpenCode has
-no chip buttons, so make them selectable text) plus the ready prompt:
-
-```
-Next: Implement data age warning · Add delta view
-Ask for a label (or "do 1") and I'll start; nothing is started yet.
-```
+Take the top 2-3 items of the ranking and offer them with the `suggest-next`
+skill. The ready prompt for an option is the top idea in the user's words.

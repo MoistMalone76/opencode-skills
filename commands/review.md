@@ -8,4 +8,4 @@ $ARGUMENTS
 
 If the arguments name a tier ("quick" or "deep") or an area, use them;
 otherwise do a quick scan. Do not fix anything: report findings, rewrite
-FOLLOW_UP_IDEAS.md and end with 2-3 next-action chips.
+FOLLOW_UP_IDEAS.md and end with the `suggest-next` skill.

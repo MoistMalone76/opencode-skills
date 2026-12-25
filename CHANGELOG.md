@@ -3,6 +3,25 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer.
 
+## [Unreleased]
+
+### Added
+
+- `suggest-next` skill - ends a finished task with 2-4 next-step options through
+  the `question` tool (the OpenCode stand-in for Freebuff's follow-up
+  suggestion chips).
+- `tools/check-consistency.ps1`: reverse drift check - a skill, file or
+  command that exists only in the global config now fails the check
+  (third-party skills are skipped).
+
+### Changed
+
+- `project-review` and `/review` now end through `suggest-next` instead of
+  plain-text next-action chips.
+- `github-release`: tool-neutral description (OpenCode and Freebuff), bash
+  command blocks with a PowerShell note, and the never-push rule stated
+  explicitly.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

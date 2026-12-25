@@ -1,13 +1,20 @@
 ---
 name: GitHub Release
-description: Standard operating procedure for shipping any project from OpenCode to GitHub - pre-flight checks, documentation package, licence and third-party notices, data exclusions, tests, git commit, repository creation, release page and project board. Use whenever a project is being prepared for, or pushed to, GitHub.
+description: Standard operating procedure for shipping any project to GitHub - pre-flight checks, documentation package, licence and third-party notices, data exclusions, tests, git commit, repository creation, release page and project board. Use whenever a project is being prepared for, or pushed to, GitHub, in OpenCode or Freebuff.
 ---
 
 # GitHub Release
 
 Run this SOP, in order, whenever a project is about to go to GitHub. Never
-push or create a remote repository until the user has asked for it; preparing
-the package is always allowed.
+run `git push` or create a remote repository until the user has asked for it;
+preparing the package is always allowed.
+
+Commands are shown for bash (Git Bash on Windows). On PowerShell, replace
+`\` line breaks with a backtick and use PowerShell quoting.
+
+It runs in OpenCode and Freebuff Desktop. In Freebuff, the project root is
+the workspace folder; Freebuff can also deploy a site with its Sites tool, but
+that is separate from a GitHub release and does not replace this SOP.
 
 The rfgap repository is a fully worked example of this SOP.
 
@@ -60,8 +67,8 @@ Rules for the writing:
 
 ## Phase 2 - Local git
 
-```powershell
-if (-not (Test-Path .git)) { git init -b main }   # skip if already a repo
+```bash
+if [ ! -d .git ]; then git init -b main; fi   # skip if already a repo
 git add -A
 git status --short            # inspect what is staged
 # a commit needs an identity; ask the user rather than inventing one
@@ -78,7 +85,7 @@ and that the staged size is reasonable (source + docs + screenshots only).
 Only after the user says to publish, and with credentials available
 (`gh auth status`):
 
-```powershell
+```bash
 git remote -v                # if origin already exists, push instead of re-creating it:
                              #   git push -u origin main
 gh repo create <name> --public --source . --remote origin --push
@@ -96,8 +103,8 @@ Then set the repository metadata:
 First confirm `X.Y.Z` matches the version in the code, `CHANGELOG.md` and the
 release notes file name - the tag must not disagree with them.
 
-```powershell
-gh release create vX.Y.Z --title "<project> vX.Y.Z" `
+```bash
+gh release create vX.Y.Z --title "<project> vX.Y.Z" \
     --notes-file docs/RELEASE_NOTES_vX.Y.Z.md
 ```
 
