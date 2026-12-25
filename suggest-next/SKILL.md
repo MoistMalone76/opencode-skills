@@ -1,6 +1,6 @@
 ---
 name: Suggest Next
-description: End a finished task with 2-4 clickable next-step options - the OpenCode stand-in for Freebuff's suggest_prompts chips. Use after completing a task, before ending the turn.
+description: End a finished task with 2-4 next-step options through the `question` tool - the OpenCode stand-in for Freebuff's follow-up suggestion chips. Use after completing a task, before ending the turn.
 ---
 
 # Suggest Next
@@ -16,7 +16,8 @@ OpenCode has no suggestion chips, so use the `question` tool.
 - One question: header `Next step`, short question text (`What next?`),
   `multiple` off.
 - 2-4 options. Put the recommended one first and add `(Recommended)` to its
-  label. A closed task may offer just 1-2; never pad.
+  label. If the task is fully closed and only one honest option exists, offer
+  that one; never pad.
 - `label`: 2-4 words, imperative (`Add tests`).
 - `description`: one short line on what the option will do.
 - Do not add an `Other` option. The tool gives the user a free-text field.

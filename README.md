@@ -26,7 +26,7 @@ Thirteen skills and three commands:
 | [`github-release`](github-release/SKILL.md) | Standard operating procedure for shipping a project to GitHub: pre-flight, docs, licence, data exclusions, release page, board |
 | [`handoff`](handoff/SKILL.md) | Ends a session with a HANDOFF.md the next one can resume from: state, exact next step, decisions, dead ends, commands |
 | [`promo`](promo/SKILL.md) | Builds promo visuals from the real interface - live capture if reachable, faithful mock with real content if not; never an abstract diagram |
-| [`suggest-next`](suggest-next/SKILL.md) | Ends a finished task with 2-4 clickable next-step options through the `question` tool - the OpenCode stand-in for Freebuff's follow-up suggestion chips |
+| [`suggest-next`](suggest-next/SKILL.md) | Ends a finished task with 2-4 next-step options through the `question` tool - the OpenCode stand-in for Freebuff's follow-up suggestion chips |
 | [`/review`](commands/review.md) | Slash command that triggers the project review |
 | [`/ship`](commands/ship.md) | Slash command that runs the GitHub release SOP, or a single step of it |
 | [`/ux`](commands/ux.md) | Slash command that runs the UX review on a screen or flow |

@@ -9,8 +9,8 @@ Run this SOP, in order, whenever a project is about to go to GitHub. Never
 run `git push` or create a remote repository until the user has asked for it;
 preparing the package is always allowed.
 
-Commands are shown for bash (Git Bash on Windows). On PowerShell, replace
-`\` line breaks with a backtick and use PowerShell quoting.
+Commands are shown for bash (Git Bash on Windows). On PowerShell, replace a
+trailing `\` with a backtick and use PowerShell quoting.
 
 It runs in OpenCode and Freebuff Desktop. In Freebuff, the project root is
 the workspace folder; Freebuff can also deploy a site with its Sites tool, but
@@ -68,7 +68,7 @@ Rules for the writing:
 ## Phase 2 - Local git
 
 ```bash
-if [ ! -d .git ]; then git init -b main; fi   # skip if already a repo
+git init -b main              # creates .git; safe to re-run in an existing repo
 git add -A
 git status --short            # inspect what is staged
 # a commit needs an identity; ask the user rather than inventing one

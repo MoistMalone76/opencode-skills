@@ -93,4 +93,4 @@ The highest value for the least effort is likely 1, 2 and 3.
 ## End with next steps
 
 Take the top 2-3 items of the ranking and offer them with the `suggest-next`
-skill. The ready prompt for an option is the top idea in the user's words.
+skill. Give each option a short imperative label that names the idea.

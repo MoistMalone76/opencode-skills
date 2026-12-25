@@ -21,6 +21,8 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer.
 - `github-release`: tool-neutral description (OpenCode and Freebuff), bash
   command blocks with a PowerShell note, and the never-push rule stated
   explicitly.
+- `suggest-next` and `project-review`: wording kept to 2-4 options, with one
+  option allowed for a fully closed task.
 
 ## [0.1.0] - 2026-12-22
 
