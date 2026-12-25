@@ -90,6 +90,7 @@ project-review      at a milestone / /review ->  ranked FOLLOW_UP_IDEAS.md
 github-release      when publishing          ->  repo, release, board
 ux-review           inside UI work           ->  usability + accessibility pass
 handoff             end of session           ->  HANDOFF.md for the next one
+suggest-next        end of a finished task   ->  2-4 next-step options to pick
 ```
 
 The same loop as a diagram:
@@ -104,6 +105,8 @@ flowchart LR
     P --> G["github-release<br/>/ship"]
     G --> H[handoff]
     H -. next session .-> R
+    P -.-> N[suggest-next]
+    H -.-> N
     I -.-> D[debugging]
     I -.-> T[test-authoring]
     I -.-> F[perf]
